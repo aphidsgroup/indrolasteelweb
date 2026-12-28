@@ -18,7 +18,7 @@ export const COMPANY = {
   bisLicenceRef: 'CM/L - 0006545274',
   primaryStandard: 'IS 1786:2008',
   feedstockStandardRef: 'IS 2830:2012',
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '',
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '919952421031',
   social: {
     instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || 'https://www.instagram.com/indrolatmt/',
     facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL || 'https://www.facebook.com/indrolatmt/',

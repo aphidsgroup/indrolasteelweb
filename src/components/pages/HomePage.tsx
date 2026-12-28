@@ -281,7 +281,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         {/* Scroll Indicator */}
         <a
           href="#credibility"
-          className="hidden sm:inline-flex items-center gap-2 absolute bottom-7 right-10 text-[11px] font-bold uppercase tracking-[0.18em] text-white/70 hover:text-[#F8CE03] transition-colors"
+          className="hidden sm:inline-flex items-center gap-2 absolute bottom-7 right-24 lg:right-28 text-[11px] font-bold uppercase tracking-[0.18em] text-white/70 hover:text-[#F8CE03] transition-colors"
         >
           {locale === 'ta' ? 'கீழே செல்க' : 'Scroll'}
           <ArrowDown className="w-3.5 h-3.5" />
