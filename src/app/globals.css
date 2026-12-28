@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+:root {
+  /* Authentic Brand Palette — Direct pixel sample from indrolasteel.in logos */
+  --indrola-green: #2F5E2B;
+  --indrola-green-light: #3D7438;
+  --indrola-forest: #103D20;
+  --indrola-forest-deep: #0B2615;
+  --indrola-yellow: #F8CE03;
+  --indrola-gold: #F5AE08;
+
+  /* Industrial Neutrals */
+  --ink-charcoal: #141917;
+  --ink-slate: #242B28;
+  --ink-muted: #4B5650;
+  --steel-silver: #B8C0C5;
+  --steel-dim: #7C8782;
+
+  /* Architectural Light Surfaces */
+  --surface-white: #FFFFFF;
+  --surface-off: #F5F7F5;
+  --surface-tint: #EBF0EC;
+  --border-rule: #D4DBD5;
+  --border-dark: rgba(255, 255, 255, 0.14);
+
+  /* Typography */
+  --font-display: var(--font-barlow-condensed), "Barlow Condensed", Arial, sans-serif;
+  --font-body: var(--font-ibm-plex-sans), "IBM Plex Sans", system-ui, sans-serif;
+  --font-tamil: var(--font-noto-sans-tamil), "Noto Sans Tamil", sans-serif;
+
+  /* Easing — Hydraulic industrial precision */
+  --ease-mill: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-indrola-green: var(--indrola-green);
+  --color-indrola-green-light: var(--indrola-green-light);
+  --color-indrola-forest: var(--indrola-forest);
+  --color-indrola-forest-deep: var(--indrola-forest-deep);
+  --color-indrola-yellow: var(--indrola-yellow);
+  --color-indrola-gold: var(--indrola-gold);
+  --color-ink-charcoal: var(--ink-charcoal);
+  --color-ink-slate: var(--ink-slate);
+  --color-ink-muted: var(--ink-muted);
+  --color-steel-silver: var(--steel-silver);
+  --color-surface-white: var(--surface-white);
+  --color-surface-off: var(--surface-off);
+  --color-surface-tint: var(--surface-tint);
+  --color-border-rule: var(--border-rule);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--surface-off);
+  color: var(--ink-charcoal);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html[lang="ta"] body {
+  font-family: var(--font-tamil), var(--font-body);
+  line-height: 1.65;
+}
+
+html[lang="ta"] .font-display {
+  font-family: var(--font-tamil), var(--font-display);
+  letter-spacing: 0 !important;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature TMT Rib-Inspired Diagonal Graphic Language */
+.rib-stripe-subtle {
+  background-image: repeating-linear-gradient(
+    -15deg,
+    transparent,
+    transparent 26px,
+    rgba(255, 255, 255, 0.032) 26px,
+    rgba(255, 255, 255, 0.032) 28px
+  );
+}
+
+.rib-stripe-light {
+  background-image: repeating-linear-gradient(
+    -15deg,
+    transparent,
+    transparent 34px,
+    rgba(16, 61, 32, 0.035) 34px,
+    rgba(16, 61, 32, 0.035) 35px
+  );
+}
+
+.rib-accent-line {
+  position: relative;
+}
+
+.rib-accent-line::before {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 3px;
+  background-color: var(--indrola-yellow);
+  transform: skewX(-18deg);
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+.rib-chamfer-tr {
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+}
+
+.rib-divider {
+  height: 1px;
+  width: 100%;
+  background: var(--border-rule);
+}
+
+/* Focus accessibility */
+:focus-visible {
+  outline: 2px solid var(--indrola-yellow);
+  outline-offset: 2px;
+}
+
+/* Print styling for Calculator PDF export */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
