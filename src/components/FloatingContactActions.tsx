@@ -1,6 +1,5 @@
 'use client';
 
-import { Phone } from 'lucide-react';
 import { COMPANY } from '@/data/company';
 import type { Locale } from '@/lib/i18n';
 
@@ -27,45 +26,22 @@ export function FloatingContactActions({ locale }: { locale: Locale }) {
   const whatsappHref = `https://wa.me/${whatsappDigits}?text=${prefilledText}`;
 
   return (
-    <div
-      className="fixed right-4 bottom-[68px] lg:right-6 lg:bottom-6 z-40 flex flex-col items-end gap-3 no-print"
-      aria-label="Quick contact actions"
+    <a
+      href={whatsappHref}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={
+        locale === 'ta'
+          ? `வாட்ஸ்அப்பில் தொடர்பு கொள்ளவும்: ${COMPANY.phoneDisplay}`
+          : `Message Indrola Steel on WhatsApp: ${COMPANY.phoneDisplay}`
+      }
+      title={`WhatsApp ${COMPANY.phoneDisplay}`}
+      className="no-print fixed right-4 bottom-[68px] lg:right-6 lg:bottom-6 z-40 group flex items-center justify-center w-12 h-12 sm:w-[54px] sm:h-[54px] rounded-full bg-[#1FA855] hover:bg-[#199148] text-white border-2 border-white/90 shadow-[0_6px_20px_rgba(0,0,0,0.30)] transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1FA855] focus-visible:ring-offset-2"
     >
-      {/* Call Icon — ABOVE */}
-      <a
-        href={COMPANY.phoneHref}
-        aria-label={
-          locale === 'ta'
-            ? `இன்ட்ரோலா ஸ்டீல் அழைக்கவும்: ${COMPANY.phoneDisplay}`
-            : `Call Indrola Steel: ${COMPANY.phoneDisplay}`
-        }
-        title={`Call ${COMPANY.phoneDisplay}`}
-        className="group relative flex items-center justify-center w-12 h-12 sm:w-[52px] sm:h-[52px] rounded-full bg-[#103D20] hover:bg-[#F8CE03] text-[#F8CE03] hover:text-[#141917] border-2 border-[#F8CE03] shadow-[0_6px_20px_rgba(11,38,21,0.38)] transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8CE03] focus-visible:ring-offset-2"
-      >
-        <Phone className="w-5 h-5" />
-        <span className="pointer-events-none hidden lg:block absolute right-[60px] whitespace-nowrap bg-[#141917] text-white text-[12px] font-semibold px-3 py-1.5 opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-150 border border-white/15 tabular-nums">
-          {COMPANY.phoneDisplay}
-        </span>
-      </a>
-
-      {/* WhatsApp Icon — BELOW */}
-      <a
-        href={whatsappHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={
-          locale === 'ta'
-            ? `வாட்ஸ்அப்பில் தொடர்பு கொள்ளவும்: ${COMPANY.phoneDisplay}`
-            : `Message Indrola Steel on WhatsApp: ${COMPANY.phoneDisplay}`
-        }
-        title={`WhatsApp ${COMPANY.phoneDisplay}`}
-        className="group relative flex items-center justify-center w-12 h-12 sm:w-[52px] sm:h-[52px] rounded-full bg-[#1FA855] hover:bg-[#199148] text-white border-2 border-white/90 shadow-[0_6px_20px_rgba(0,0,0,0.30)] transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1FA855] focus-visible:ring-offset-2"
-      >
-        <WhatsAppIcon className="w-6 h-6" />
-        <span className="pointer-events-none hidden lg:block absolute right-[60px] whitespace-nowrap bg-[#141917] text-white text-[12px] font-semibold px-3 py-1.5 opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-150 border border-white/15">
-          {locale === 'ta' ? 'வாட்ஸ்அப்' : 'WhatsApp'}
-        </span>
-      </a>
-    </div>
+      <WhatsAppIcon className="w-6 h-6 sm:w-7 sm:h-7" />
+      <span className="pointer-events-none hidden lg:block absolute right-[64px] whitespace-nowrap bg-[#141917] text-white text-[12px] font-semibold px-3 py-1.5 opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-150 border border-white/15 tabular-nums">
+        {locale === 'ta' ? `வாட்ஸ்அப் · ${COMPANY.phoneDisplay}` : `WhatsApp · ${COMPANY.phoneDisplay}`}
+      </span>
+    </a>
   );
 }
